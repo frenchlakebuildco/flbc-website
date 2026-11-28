@@ -37,6 +37,26 @@ The "Project inquiry" form on Home and Start a Project is **Buildertrend's lead 
 - **Form styling:** the form's look (fonts, field borders, navy button) comes from `buildertrend/form-custom.css`, pasted into Buildertrend's contact form **Custom CSS** setting. That file is the source copy; edit it there and paste the whole file into Buildertrend again. It isn't used by the website build.
 - If Buildertrend gives you new embed code (for example after regenerating it), replace `BT_FORM_URL` in `BuildertrendForm.astro`.
 
+## Homepage Instagram feed
+
+The "On site this week" section on the homepage (`#instagram`, just above the inquiry form) shows the 4 newest posts from [@frenchlakebuildco](https://www.instagram.com/frenchlakebuildco/).
+
+- **Where the posts come from:** a [Behold](https://behold.so) JSON feed (free plan). Behold handles the Instagram login and token refresh, and hosts the resized images on its own servers.
+- **When they're fetched:** once per build, not by visitors' browsers. The posts are written into the page as plain HTML, so the section adds no JavaScript. Behold's free plan counts every feed request as a view (1,200 a month), so fetching at build time keeps usage at about 30 a month.
+- **How new posts show up:** `.github/workflows/daily-rebuild.yml` runs every morning (12:00 UTC, which is 6 a.m. Central in winter and 7 a.m. in summer). It calls a Cloudflare **deploy hook**, which rebuilds and republishes the site. To run it on demand, go to GitHub → **Actions → Daily rebuild → Run workflow**.
+- **If something goes wrong:** the build never fails because of Instagram. If `BEHOLD_FEED_URL` is missing, the feed is down, takes longer than 8 seconds, or has fewer than 4 posts, the section is left off the homepage and the build log shows a `[instagram] ⚠` warning. The rest of the site publishes normally.
+- **Code:** `src/lib/instagram.ts` (fetch and fallbacks), `src/pages/index.astro` (section markup and styles).
+
+**Settings this depends on**
+
+| Setting | Where |
+|---|---|
+| `BEHOLD_FEED_URL` (e.g. `https://feeds.behold.so/abc123`) | Cloudflare → Workers & Pages → `flbc-website` → **Settings → Build → Variables and secrets**. For local development, put it in `.env` (copy `.env.example`). |
+| Deploy hook named "Daily Instagram refresh", branch `main` | Cloudflare → `flbc-website` → **Settings → Build → Deploy Hooks** |
+| `CLOUDFLARE_DEPLOY_HOOK` (the deploy hook URL) | GitHub → repository **Settings → Secrets and variables → Actions → New repository secret** |
+
+The Behold feed should be type **JSON**, 6 posts, with images, albums and videos included, and `frenchlakebuild.com` on its domain list.
+
 ## Editing content
 
 | What | Where |
