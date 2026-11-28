@@ -1,5 +1,5 @@
 /**
- * Instagram posts for the homepage "On site this week" section.
+ * Instagram posts for the homepage "On Instagram" section.
  *
  * Posts come from a Behold JSON feed (behold.so), fetched once at build time.
  * The feed URL lives in the BEHOLD_FEED_URL environment variable (Cloudflare

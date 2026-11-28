@@ -39,7 +39,7 @@ The "Project inquiry" form on Home and Start a Project is **Buildertrend's lead 
 
 ## Homepage Instagram feed
 
-The "On site this week" section on the homepage (`#instagram`, just above the inquiry form) shows the 4 newest posts from [@frenchlakebuildco](https://www.instagram.com/frenchlakebuildco/).
+The "On Instagram" section on the homepage (`#instagram`, just above the inquiry form) shows the 4 newest posts from [@frenchlakebuildco](https://www.instagram.com/frenchlakebuildco/).
 
 - **Where the posts come from:** a [Behold](https://behold.so) JSON feed (free plan). Behold handles the Instagram login and token refresh, and hosts the resized images on its own servers.
 - **When they're fetched:** once per build, not by visitors' browsers. The posts are written into the page as plain HTML, so the section adds no JavaScript. Behold's free plan counts every feed request as a view (1,200 a month), so fetching at build time keeps usage at about 30 a month.
