@@ -13,8 +13,8 @@
 
 export interface InstagramTile {
   permalink: string;
-  src: string;      // Behold-hosted medium image (≈700px)
-  srcset: string;   // small + medium
+  src: string;      // Behold-hosted medium image
+  srcset: string;   // small + medium + large (large keeps tiles sharp on high-density screens)
   alt: string;
   bg?: string;      // muted palette colour shown while the image loads
 }
@@ -30,8 +30,11 @@ const isBeholdImage = (url: unknown): url is string =>
 const isInstagramLink = (url: unknown): url is string =>
   typeof url === 'string' && /^https:\/\/(www\.)?instagram\.com\//i.test(url);
 
+// Emoji read aloud badly in screen readers ("waving hand sign"), so captions lose them in alt text.
+const EMOJI = /[\p{Extended_Pictographic}\p{Emoji_Modifier}\u200d\ufe0f]/gu;
+
 function trimAtWord(text: string, max = 120): string {
-  const clean = text.replace(/\s+/g, ' ').trim();
+  const clean = text.replace(EMOJI, '').replace(/\s+/g, ' ').replace(/\s+([.,!?;:])/g, '$1').trim();
   if (clean.length <= max) return clean;
   const cut = clean.slice(0, max + 1);
   const lastSpace = cut.lastIndexOf(' ');
@@ -56,11 +59,12 @@ function colorFor(post: any): string | undefined {
 function toTile(post: any): InstagramTile | null {
   if (!post || !isInstagramLink(post.permalink)) return null;
   // IMAGE, CAROUSEL_ALBUM (cover) and VIDEO/reel (still frame) all use the post's own sizes.
-  const small = post.sizes?.small;
-  const medium = post.sizes?.medium;
+  const { small, medium, large } = post.sizes ?? {};
   if (!isBeholdImage(medium?.mediaUrl)) return null;
-  const set = [`${medium.mediaUrl} ${Number(medium.width) || 700}w`];
-  if (isBeholdImage(small?.mediaUrl)) set.unshift(`${small.mediaUrl} ${Number(small.width) || 400}w`);
+  const set: string[] = [];
+  if (isBeholdImage(small?.mediaUrl)) set.push(`${small.mediaUrl} ${Number(small.width) || 400}w`);
+  set.push(`${medium.mediaUrl} ${Number(medium.width) || 700}w`);
+  if (isBeholdImage(large?.mediaUrl)) set.push(`${large.mediaUrl} ${Number(large.width) || 1000}w`);
   return {
     permalink: post.permalink,
     src: medium.mediaUrl,
