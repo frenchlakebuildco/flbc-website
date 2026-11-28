@@ -176,7 +176,7 @@ const points = [
         <div class="ig__grid bleed-phone">
           {instagram.map((p) => (
             <a href={p.permalink} target="_blank" rel="noopener" class="ig__tile" aria-label="View this post on Instagram" style={p.bg ? `background-color: ${p.bg}` : undefined}>
-              <img src={p.src} srcset={p.srcset} sizes="(min-width: 1440px) 330px, (min-width: 761px) 25vw, 50vw" alt={p.alt} width="700" height="700" loading="lazy" decoding="async" />
+              <img src={p.src} srcset={p.srcset} sizes="(min-width: 1440px) 330px, (min-width: 761px) 25vw, 50vw" alt={p.alt} width="560" height="700" loading="lazy" decoding="async" />
             </a>
           ))}
         </div>
@@ -306,7 +306,7 @@ const points = [
     border: 1px solid var(--navy); color: var(--navy); background: transparent;
   }
   .ig__grid { grid-area: grid; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  .ig__tile { display: block; aspect-ratio: 1 / 1; overflow: hidden; background-color: var(--sand-deep); }
+  .ig__tile { display: block; aspect-ratio: 4 / 5; overflow: hidden; background-color: var(--sand-deep); }
   .ig__tile img { width: 100%; height: 100%; object-fit: cover; transition: opacity 140ms var(--ease); }
 
   /* ---------- Inquiry ---------- */
