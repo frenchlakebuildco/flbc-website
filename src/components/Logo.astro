@@ -6,7 +6,7 @@
 interface Props { size?: 'header' | 'footer'; }
 const { size = 'header' } = Astro.props;
 ---
-<a href="/" class:list={['logo', `logo--${size}`]} aria-label="French Lake Build Co. — home">
+<a href="/" class:list={['logo', `logo--${size}`]}>
   <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
     <defs><clipPath id={`flbc-clip-${size}`}><circle cx="50" cy="50" r="41.67" /></clipPath></defs>
     <circle class="logo__ring" cx="50" cy="50" r="48.61" fill="none" stroke-width="3.2" />
@@ -16,7 +16,7 @@ const { size = 'header' } = Astro.props;
     </g>
   </svg>
   <span class="logo__text">
-    <span class="logo__name">French Lake Build Co.</span>
+    <span class="logo__name">French Lake Build Co.<span class="visually-hidden"> — home</span></span>
     <span class="logo__tag" aria-hidden="true">
       <span>Design</span><i></i><span>Build</span><i></i><span>Renovate</span>
     </span>

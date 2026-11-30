@@ -18,6 +18,7 @@
   --brass: #B08D57;
   --brass-text: #846638;
   --brass-light: #D9C9A8;
+  --brass-text-deep: #7C5F33; /* brass-text nudged darker for AA on --sand-deep */
   /* Lake */
   --lake: #5B7685;
   --lake-text: #47606E;
